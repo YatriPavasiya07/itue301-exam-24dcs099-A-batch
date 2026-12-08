@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const { SLOTS } = require('../models/Appointment');
 
 module.exports = (req, res, next) => {
-  const { doctorId, date, timeSlot, visitType } = req.body;
+  const { doctorId, date, timeSlot, visitType } = req.body || {};
 
   if (!doctorId || !mongoose.isValidObjectId(doctorId)) {
     return res.status(400).json({ success: false, message: 'Invalid doctorId' });
