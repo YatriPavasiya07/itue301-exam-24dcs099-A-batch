@@ -5,6 +5,7 @@ const cors = require('cors');
 
 const requestLogger = require('./middleware/requestLogger');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
+require('./listeners/reminderListener');
 
 const app = express();
 app.use(cors());
@@ -17,6 +18,7 @@ app.get('/api/v1/health', (req, res) => {
 
 app.use('/api/v1/auth', require('./routes/auth'));
 app.use('/api/v1/doctors', require('./routes/doctors'));
+app.use('/api/v1/appointments', require('./routes/appointments'));
 
 app.use(notFound);
 app.use(errorHandler);
